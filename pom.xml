@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Maven 模型版本，固定写法，不用管 -->
+    <modelVersion>4.0.0</modelVersion>
+    <!-- Spring Boot 父工程，统一管理版本、依赖、插件，非常重要 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.0</version>
+        <relativePath/>
+    </parent>
+    <!-- 项目组ID，包名 -->
+    <groupId>org.example</groupId>
+    <!-- 项目名称 -->
+    <artifactId>my-demo</artifactId>
+    <!-- 项目版本 -->
+    <version>1.0-SNAPSHOT</version>
+    <!-- 项目配置：JDK版本 + 编码格式 -->
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>   <!-- 编译用的JDK版本 -->
+        <maven.compiler.target>17</maven.compiler.target>   <!-- 运行用的JDK版本 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>  <!-- 编码统一UTF-8 -->
+    </properties>
+    <!-- 所有依赖在这里，核心！！！ -->
+    <dependencies>
+        <!-- ======================== 1. SpringBoot Web核心依赖 ======================== -->
+        <!-- 用来写接口、Controller、启动Web项目，必须有 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!-- ======================== 2. SpringBoot 测试依赖 ======================== -->
+        <!-- 提供 @SpringBootTest、@Test、JUnit 等，用来做测试，必须有 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- ======================== 3. MyBatis整合SpringBoot依赖 ======================== -->
+        <!-- 让SpringBoot自动配置MyBatis，不用写mybatis-config.xml -->
+        <!-- 自动创建SqlSessionFactory、自动扫描@Mapper、自动注入 -->
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+            <version>3.0.4</version>
+        </dependency>
+        <!-- ======================= 4. MySQL数据库驱动 ======================== -->
+        <!-- Java连接MySQL必须的驱动，没有就连不上数据库 -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+</project>

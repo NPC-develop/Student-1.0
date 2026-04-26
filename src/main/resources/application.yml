@@ -1,0 +1,40 @@
+# Spring Boot 核心配置
+spring:
+  # 数据源配置（数据库连接配置）
+  datasource:
+    # 数据库驱动类名（MySQL 8.0 及以上版本使用 com.mysql.cj.jdbc.Driver）
+    # 注意：这个配置只是告诉 Spring Boot 使用哪个驱动，真正的驱动代码来自 pom.xml 中的依赖
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    
+    # 数据库连接 URL
+    # localhost:3306 - MySQL 服务器地址和端口
+    # student_db - 要连接的数据库名称
+    # useSSL=false - 关闭 SSL 加密（开发环境常用，生产环境建议开启）
+    # serverTimezone=Asia/Shanghai - 设置时区为中国上海（避免时间存储和读取时出现时差问题）
+    url: jdbc:mysql://localhost:3307/student_db?useSSL=false&serverTimezone=Asia/Shanghai
+    
+    # 数据库用户名
+    username: root
+    
+    # 数据库密码（与 MySQL 中 root 用户的密码保持一致）
+    password:
+
+# MyBatis 专属配置（替代传统的 mybatis-config.xml 文件）
+mybatis:
+  # MyBatis 全局配置项（对应原 mybatis-config.xml 中的 <settings> 标签）
+  configuration:
+    # 驼峰命名自动映射（最常用的配置之一）
+    # true：开启后，数据库字段名 user_name 会自动映射到 Java 实体类的 userName 属性
+    # false：关闭后，字段名必须完全一致，否则映射失败
+    map-underscore-to-camel-case: true
+    
+    # 二级缓存开关
+    # true：开启二级缓存，同一个命名空间（Mapper）下的查询结果会被缓存
+    # false：关闭二级缓存（一级缓存始终开启，无需配置）
+    cache-enabled: true
+    
+    # 日志实现配置
+    # StdOutImpl：将 MyBatis 执行的 SQL 语句、参数、结果等信息输出到控制台
+    # 其他可选值：Slf4jImpl（推荐生产环境）、Log4jImpl、Log4j2Impl 等
+    # 注意：StdOutImpl 仅适合开发调试，生产环境建议使用 Slf4jImpl
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
